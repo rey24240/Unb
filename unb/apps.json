@@ -1,9 +1,64 @@
 [
-  { "name": "YouTube", "url": "https://www.youtube.com" },
   {
-    "name": "CrazyGames",
-    "url": "https://www.crazygames.com/",
-    "categories": ["Games", "Proxy test"],
+    "name": "YouTube",
+    "url": "https://www.youtube.com",
+    "image": "https://www.google.com/s2/favicons?sz=128&domain=youtube.com",
     "proxy": true
+  },
+  {
+    "name": "Discord",
+    "url": "https://discord.com/app",
+    "image": "https://www.google.com/s2/favicons?sz=128&domain=discord.com",
+    "proxy": true
+  },
+  {
+    "name": "Spotify",
+    "url": "https://open.spotify.com",
+    "image": "https://www.google.com/s2/favicons?sz=128&domain=spotify.com",
+    "proxy": true
+  },
+  {
+    "name": "Netflix",
+    "url": "https://www.netflix.com",
+    "image": "https://www.google.com/s2/favicons?sz=128&domain=netflix.com",
+    "proxy": true
+  },
+  {
+    "name": "Duolingo",
+    "url": "https://www.duolingo.com",
+    "image": "https://www.google.com/s2/favicons?sz=128&domain=duolingo.com",
+    "proxy": true
+  },
+  {
+    "name": "Instagram",
+    "url": "https://www.instagram.com",
+    "image": "https://www.google.com/s2/favicons?sz=128&domain=instagram.com",
+    "proxy": true
+  },
+  {
+    "name": "TikTok",
+    "url": "https://www.tiktok.com",
+    "image": "https://www.google.com/s2/favicons?sz=128&domain=tiktok.com",
+    "proxy": true
+  },
+  {
+    "name": "Twitch",
+    "url": "https://www.twitch.tv",
+    "image": "https://www.google.com/s2/favicons?sz=128&domain=twitch.tv",
+    "proxy": true
+  },
+  {
+    "name": "Crazygames",
+    "url": "https://crazygames.com",
+    "image": "https://www.google.com/s2/favicons?sz=128&domain=crazygames.com",
+    "proxy": true
+  },
+  {
+    "name": "Google",
+    "url": "https://www.google.com",
+    "image": "https://www.google.com/s2/favicons?sz=128&domain=google.com",
+    "categories": ["Search"],
+    "proxy": true,
+    "aboutBlank": true
   }
 ]

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090a09">
-  <title>Desk Calculator</title>
+  <meta name="theme-color" content="#1976ff">
+  <title>Math Practice</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -14,45 +14,54 @@
 <body>
   <main class="workspace">
     <header class="topbar">
-      <a class="wordmark" href="/" aria-label="Desk Calculator home"><span class="wordmark-mark">+</span> DESK / 01</a>
+      <a class="wordmark" data-games-link href="/unb/games.html" aria-label="Open Games"><span class="wordmark-mark">+</span> STUDY / 01</a>
+      <span class="session-badge"><span aria-hidden="true"></span> PRACTICE</span>
     </header>
 
-    <section class="calculator" aria-label="Calculator">
-      <button class="tap-counter" id="tapCounter" type="button" aria-label="Click counter">
-        <span class="tap-counter-label">TAPS</span><span id="clickCount" aria-live="polite">0</span>
-      </button>
-      <div class="calculator-heading">
-        <div><p class="eyebrow">EVERYDAY TOOL</p><h1>Calculator</h1></div>
+    <section class="practice-layout" aria-labelledby="pageTitle">
+      <div class="practice-main">
+        <div class="practice-heading">
+          <div>
+            <p class="eyebrow">QUICK SESSION <span>·</span> LEVEL 03</p>
+            <h1 id="pageTitle"><a class="title-link" data-games-link href="/unb/games.html">Math Practice</a></h1>
+            <p class="intro">Solve each problem and check your answer.</p>
+          </div>
+          <div class="streak"><span aria-hidden="true">✦</span><div><strong>5 questions</strong><small>in this session</small></div></div>
+        </div>
+
+        <section class="exercise-card" aria-label="Practice question">
+          <div class="exercise-topline"><span id="questionNumber">QUESTION 01 / 05</span><span>QUICK MATH</span></div>
+          <div class="progress-track" role="progressbar" aria-label="Practice progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span id="progressBar"></span></div>
+          <p class="question-label">What is the answer?</p>
+          <p class="question" id="question" aria-label="Math problem"></p>
+          <div class="answer-grid" role="group" aria-label="Choose an answer">
+            <button class="answer-option" type="button"></button>
+            <button class="answer-option" type="button"></button>
+            <button class="answer-option" type="button"></button>
+            <button class="answer-option" type="button"></button>
+          </div>
+          <p class="feedback" id="feedback" role="status" aria-live="polite">Choose an answer to continue.</p>
+          <button class="next-question" id="nextQuestion" type="button" hidden>Next question</button>
+        </section>
       </div>
-      <div class="screen" aria-live="polite" aria-atomic="true">
-        <div class="screen-expression" id="expression">&nbsp;</div>
-        <output class="screen-value" id="display" aria-label="Display">0</output>
-      </div>
-      <div class="keypad" aria-label="Calculator keys">
-        <button class="key utility" data-action="clear" type="button" aria-label="Clear">AC</button>
-        <button class="key utility" data-action="sign" type="button" aria-label="Change sign">+/−</button>
-        <button class="key utility" data-action="percent" type="button" aria-label="Percent">%</button>
-        <button class="key operator" data-operation="divide" type="button" aria-label="Divide">÷</button>
-        <button class="key" data-digit="7" type="button">7</button>
-        <button class="key" data-digit="8" type="button">8</button>
-        <button class="key" data-digit="9" type="button">9</button>
-        <button class="key operator" data-operation="multiply" type="button" aria-label="Multiply">×</button>
-        <button class="key" data-digit="4" type="button">4</button>
-        <button class="key" data-digit="5" type="button">5</button>
-        <button class="key" data-digit="6" type="button">6</button>
-        <button class="key operator" data-operation="subtract" type="button" aria-label="Subtract">−</button>
-        <button class="key" data-digit="1" type="button">1</button>
-        <button class="key" data-digit="2" type="button">2</button>
-        <button class="key" data-digit="3" type="button">3</button>
-        <button class="key operator" data-operation="add" type="button" aria-label="Add">+</button>
-        <button class="key utility backspace" data-action="backspace" type="button" aria-label="Delete last digit">⌫</button>
-        <button class="key" data-digit="0" type="button">0</button>
-        <button class="key" data-action="decimal" type="button" aria-label="Decimal point">.</button>
-        <button class="key equals" data-action="equals" type="button" aria-label="Equals">=</button>
-      </div>
-      <p class="keyboard-hint">Keyboard ready <span>·</span> 0–9, + − × ÷, Enter, Backspace</p>
+
+      <aside class="practice-aside" aria-label="Practice summary">
+        <section class="summary-card">
+          <p class="eyebrow">SESSION SCORE</p>
+          <div class="goal-value"><strong id="scoreValue">0</strong><span id="scoreTotal">/ 5</span></div>
+          <div class="goal-track"><span id="scoreBar"></span></div>
+          <p id="scoreCaption">Correct answers</p>
+        </section>
+        <section class="summary-card session-card">
+          <span class="session-icon" aria-hidden="true">✳</span>
+          <p class="eyebrow">PRACTICE TIP</p>
+          <strong>Take your time</strong>
+          <small>Read each problem carefully.</small>
+        </section>
+      </aside>
     </section>
-    <footer class="footer"><span>MADE FOR QUICK MATH</span><span>YOUR CALCULATIONS STAY HERE</span></footer>
+
+    <footer class="footer"><span>MATH PRACTICE</span><span>PROGRESS IS FOR THIS SESSION</span></footer>
   </main>
 </body>
 </html>

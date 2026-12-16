@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171a17">
+<title>Welcome</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="site-theme.css?v=20261029">
+<style>
+:root{color-scheme:dark;--pixel-font:'Manrope',sans-serif;--dock-bg:rgba(15,15,15,.92);--dock-border:rgba(var(--home-accent-rgb),.35);--accent:#4da6ff;--orange:#4da6ff;--home-accent-rgb:77,166,255}
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0}body{font-family:var(--pixel-font);color:var(--orange);overflow:hidden;background:#101010}
+.hack-particles{position:fixed;z-index:1;inset:0;width:100%;height:100%;pointer-events:none;opacity:.86}
+.welcome{z-index:2}
+@media(prefers-reduced-motion:reduce){.hack-particles{opacity:.55}}
+.welcome{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px 20px 100px;text-align:center}
+.welcome h1{margin:0;font-size:clamp(28px,5vw,58px);line-height:1.4;letter-spacing:2px;color:var(--orange);text-shadow:0 0 10px rgba(var(--home-accent-rgb),.55),0 0 28px rgba(var(--home-accent-rgb),.3);overflow-wrap:anywhere}
+.dock{position:fixed;z-index:5;left:50%;bottom:18px;transform:translateX(-50%);width:min(620px,calc(100vw - 24px));min-height:62px;padding:9px 14px;display:flex;align-items:center;gap:10px;border:1px solid var(--dock-border);border-radius:22px;background:var(--dock-bg);backdrop-filter:blur(20px);box-shadow:0 12px 36px #0005}
+.dock-links{display:flex;align-items:center;gap:7px}.dock-link,.settings{height:42px;min-width:42px;padding:0 12px;display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;border-radius:12px;color:var(--orange);text-decoration:none;background:transparent;cursor:pointer;font:inherit;font-size:14px;text-shadow:0 0 8px rgba(var(--home-accent-rgb),.3)}.dock-link i,.settings i{font-size:20px;color:var(--orange)}.dock-link:hover,.dock-link:focus-visible,.settings:hover,.settings:focus-visible{outline:none;background:rgba(var(--home-accent-rgb),.14);border-color:rgba(var(--home-accent-rgb),.45)}
+.dock-spacer{flex:1}.dock-right{display:flex;align-items:center;gap:10px}.settings{width:40px;padding:0}.clock{display:flex;flex-direction:column;align-items:flex-end;gap:5px;white-space:nowrap;font-family:var(--pixel-font);color:var(--orange)}.clock strong{font-size:13px;font-weight:400}.clock span{font-size:10px;color:var(--orange)}
+.home-settings{width:min(420px,calc(100vw - 32px));padding:24px;border:1px solid rgba(var(--home-accent-rgb),.45);border-radius:18px;background:#101820;color:var(--orange);box-shadow:0 24px 80px #000b;font:14px var(--pixel-font)}
+.home-settings::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(5px)}
+.home-settings[open]{animation:settings-in .16s ease-out}
+@keyframes settings-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.home-settings-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.home-settings-head h2{margin:0;font-size:18px}
+.home-settings-close{width:36px;height:36px;border:1px solid rgba(var(--home-accent-rgb),.35);border-radius:10px;background:transparent;color:var(--orange);font:inherit;cursor:pointer}
+.home-settings label{display:grid;gap:10px;font-size:12px}
+.home-settings select{width:100%;padding:11px;border:1px solid rgba(var(--home-accent-rgb),.35);border-radius:10px;background:#182330;color:#fff;font:14px var(--pixel-font)}
+.home-settings label+label{margin-top:16px}
+.home-settings-status{margin:14px 0 0;color:#ffadad;font:12px system-ui,sans-serif}
+.home-settings-status:empty{display:none}
+@media(max-width:480px){.dock{bottom:10px;min-height:56px;padding:7px 8px;border-radius:18px;gap:4px}.dock-link{padding:0 8px;min-width:36px;gap:5px;font-size:8px}.dock-link i,.settings i{font-size:18px}.settings{width:34px;min-width:34px}.dock-right{gap:6px}.clock strong{font-size:8px}.clock span{font-size:6px}.welcome{padding-bottom:80px}}
+</style>
+</head>
+<body>
+<canvas class="hack-particles" id="hackParticles" aria-hidden="true"></canvas>
+<main class="welcome"><h1>Welcome</h1></main>
+<nav class="dock" aria-label="Desktop navigation">
+  <div class="dock-links">
+    <a class="dock-link" href="./home.html" aria-label="Home" title="Home"><i class="bi bi-house-fill"></i><span>Home</span></a>
+    <a class="dock-link" href="./games.html" aria-label="Games" title="Games"><i class="bi bi-controller"></i><span>Games</span></a>
+    <a class="dock-link" href="./apps.html" aria-label="Apps" title="Apps"><i class="bi bi-folder-fill"></i><span>Apps</span></a>
+  </div>
+  <div class="dock-spacer"></div>
+  <div class="dock-right">
+    <button class="settings" id="settingsBtn" type="button" aria-label="Settings" title="Settings"><i class="bi bi-gear-fill"></i></button>
+    <div class="clock"><strong id="clockTime">--:--</strong><span id="clockDate">--/--/----</span></div>
+  </div>
+</nav>
+<dialog class="home-settings" id="homeSettings" aria-labelledby="homeSettingsTitle">
+  <div class="home-settings-head">
+    <h2 id="homeSettingsTitle">Settings</h2>
+    <button class="home-settings-close" id="closeHomeSettings" type="button" aria-label="Close settings">&times;</button>
+  </div>
+  <label for="homeSearchEngine">Search engine
+    <select id="homeSearchEngine">
+      <option value="google">Google</option>
+      <option value="bing">Bing</option>
+      <option value="duckduckgo">DuckDuckGo</option>
+      <option value="brave">Brave Search</option>
+    </select>
+  </label>
+  <label for="homeProxySelect">Proxy
+    <select id="homeProxySelect">
+      <option value="utopia">8-bitGames proxy</option>
+      <option value="direct">Direct / No proxy</option>
+    </select>
+  </label>
+  <p class="home-settings-status" id="homeSettingsStatus" role="status" aria-live="polite"></p>
+</dialog>
+<script>
+function updateClock(){const now=new Date();document.getElementById('clockTime').textContent=now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});document.getElementById('clockDate').textContent=now.toLocaleDateString([], {month:'2-digit',day:'2-digit',year:'numeric'});}
+updateClock();setInterval(updateClock,1000);
+document.documentElement.style.setProperty('--accent','#4da6ff');
+const settingsDialog=document.getElementById('homeSettings');
+const searchEngineSelect=document.getElementById('homeSearchEngine');
+const proxySelect=document.getElementById('homeProxySelect');
+const settingsStatus=document.getElementById('homeSettingsStatus');
+document.getElementById('settingsBtn').addEventListener('click',()=>{
+  settingsStatus.textContent='';
+  try{
+    const savedEngine=localStorage.getItem('ug_search_engine')||'google';
+    const savedProxy=localStorage.getItem('ug_proxy')||'utopia';
+    searchEngineSelect.value=['google','bing','duckduckgo','brave'].includes(savedEngine)?savedEngine:'google';
+    proxySelect.value=['utopia','direct'].includes(savedProxy)?savedProxy:'utopia';
+  }catch(error){
+    settingsStatus.textContent='Could not load saved settings in this browser.';
+  }
+  settingsDialog.showModal();
+  searchEngineSelect.focus();
+});
+document.getElementById('closeHomeSettings').addEventListener('click',()=>settingsDialog.close());
+settingsDialog.addEventListener('click',event=>{if(event.target===settingsDialog)settingsDialog.close();});
+searchEngineSelect.addEventListener('change',()=>{
+  try{
+    localStorage.setItem('ug_search_engine',searchEngineSelect.value);
+    settingsStatus.textContent='';
+  }catch(error){
+    settingsStatus.textContent='Could not save this setting in this browser.';
+  }
+});
+proxySelect.addEventListener('change',()=>{
+  try{
+    localStorage.setItem('ug_proxy',proxySelect.value);
+    settingsStatus.textContent='';
+  }catch(error){
+    settingsStatus.textContent='Could not save this setting in this browser.';
+  }
+});
+const particleCanvas=document.getElementById('hackParticles');
+const particleContext=particleCanvas.getContext('2d');
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+const codeGlyphs=['01','10','0x','//','<>','{ }','>_','A7','C0','FF'];
+let particles=[];
+let animationFrame=0;
+let canvasWidth=0;
+let canvasHeight=0;
+function resizeParticles(){
+  cancelAnimationFrame(animationFrame);
+  const ratio=Math.min(window.devicePixelRatio||1,2);
+  canvasWidth=window.innerWidth;
+  canvasHeight=window.innerHeight;
+  particleCanvas.width=Math.round(canvasWidth*ratio);
+  particleCanvas.height=Math.round(canvasHeight*ratio);
+  particleContext.setTransform(ratio,0,0,ratio,0,0);
+  const count=Math.max(28,Math.min(100,Math.round(canvasWidth*canvasHeight/15000)));
+  particles=Array.from({length:count},()=>({
+    x:Math.random()*canvasWidth,
+    y:Math.random()*canvasHeight,
+    vx:(Math.random()-.5)*.34,
+    vy:(Math.random()-.5)*.34,
+    size:Math.random()*3+6,
+    glyph:codeGlyphs[Math.floor(Math.random()*codeGlyphs.length)],
+    pulse:Math.random()*Math.PI*2
+  }));
+  drawParticles(false);
+  if(!reducedMotion.matches&&!document.hidden)animationFrame=requestAnimationFrame(()=>drawParticles(true));
+}
+function drawParticles(move=true){
+  particleContext.clearRect(0,0,canvasWidth,canvasHeight);
+  const accent=getComputedStyle(document.documentElement).getPropertyValue('--home-accent-rgb');
+  for(let i=0;i<particles.length;i++){
+    const particle=particles[i];
+    if(move){
+      particle.x+=particle.vx;
+      particle.y+=particle.vy;
+      particle.pulse+=.018;
+      if(particle.x<0||particle.x>canvasWidth)particle.vx*=-1;
+      if(particle.y<0||particle.y>canvasHeight)particle.vy*=-1;
+    }
+    for(let j=i+1;j<particles.length;j++){
+      const other=particles[j];
+      const dx=particle.x-other.x;
+      const dy=particle.y-other.y;
+      const distance=Math.hypot(dx,dy);
+          if(distance<150){
+            particleContext.strokeStyle=`rgba(${accent},${(1-distance/150)*.48})`;
+        particleContext.lineWidth=.8;
+        particleContext.beginPath();
+        particleContext.moveTo(particle.x,particle.y);
+        particleContext.lineTo(other.x,other.y);
+        particleContext.stroke();
+      }
+    }
+    const glow=.55+Math.sin(particle.pulse)*.25;
+    particleContext.fillStyle=`rgba(${accent},${glow})`;
+    particleContext.shadowColor=`rgb(${accent})`;
+    particleContext.shadowBlur=6;
+    particleContext.beginPath();
+    particleContext.arc(particle.x,particle.y,1,0,Math.PI*2);
+    particleContext.fill();
+    particleContext.shadowBlur=0;
+    particleContext.font=`${particle.size}px monospace`;
+    particleContext.fillStyle=`rgba(${accent},${glow*.68})`;
+    particleContext.fillText(particle.glyph,particle.x+5,particle.y-5);
+  }
+  if(move&&!document.hidden)animationFrame=requestAnimationFrame(()=>drawParticles(true));
+}
+function updateParticleMotion(){
+  cancelAnimationFrame(animationFrame);
+  drawParticles(!reducedMotion.matches);
+}
+window.addEventListener('resize',resizeParticles);
+document.addEventListener('visibilitychange',()=>{
+  cancelAnimationFrame(animationFrame);
+  if(!document.hidden&&!reducedMotion.matches)animationFrame=requestAnimationFrame(()=>drawParticles(true));
+});
+reducedMotion.addEventListener('change',updateParticleMotion);
+resizeParticles();
+</script>
+</body>
+</html>

@@ -6,25 +6,50 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Apps | Unblocked Games</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-<link rel="stylesheet" href="./index.css?v=cards20261009">
+<link rel="stylesheet" href="./index.css?v=filters20261106">
+<link rel="stylesheet" href="./site-theme.css?v=20261029">
+<style>
+html,body,button,input,select,textarea,.catalog-nav-link,.settings-link,.settings-row,.game-card,.catalog-heading,.settings-dialog,.game-modal-bar,.game-modal-actions{font-family:"Manrope",sans-serif!important}
+body{font-size:11px}
+body.apps-page{background:#06102c!important}
+.page-bg{background-image:linear-gradient(to bottom,rgba(6,16,44,.12),#06102c 96%),radial-gradient(circle at 16% 18%,rgba(0,153,255,.28),transparent 36%),radial-gradient(circle at 84% 78%,rgba(255,34,82,.2),transparent 34%),repeating-linear-gradient(0deg,transparent 0 47px,rgba(93,157,255,.055) 48px),repeating-linear-gradient(90deg,transparent 0 47px,rgba(93,157,255,.055) 48px)!important;background-size:auto,auto,auto,48px 48px,48px 48px!important;background-position:center,center,center,left top,left top!important;background-repeat:no-repeat,no-repeat,no-repeat,repeat,repeat!important}
+.catalog-nav{position:fixed;z-index:9001;top:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;width:max-content;max-width:calc(100vw - 24px);padding:5px 6px;border:1px solid #1976ff;border-radius:15px;background:rgba(5,15,43,.96);box-shadow:0 8px 30px rgba(0,0,0,.4),0 0 22px rgba(0,144,255,.2);backdrop-filter:blur(16px)}
+.catalog-nav-link{display:flex;align-items:center;justify-content:center;gap:7px;min-width:70px;height:34px;padding:0 10px;border:1px solid transparent;border-radius:10px;text-decoration:none;font-size:12px;font-weight:700;transition:background .15s,border-color .15s}
+.catalog-nav-link i{font-size:14px}
+.catalog-nav-link:hover{background:#102b60;border-color:#168bff;color:#fff!important}
+body.apps-page .catalog-nav-link.active{color:#fff!important;background:#ff3157!important;border-color:#ff3157!important;box-shadow:0 0 14px rgba(255,49,87,.3)}
+.catalog-nav .catalog-settings-button{width:34px;height:34px;margin-left:3px;border:1px solid #ff3157!important;border-radius:10px;background:#ff3157!important;color:#fff!important}
+.content{max-width:1600px!important;padding-top:76px!important;padding-bottom:32px!important}
+.catalog-search,.category-wrap{border-color:#1769d8!important;background:linear-gradient(135deg,#0b1d49,#0a173b)!important;box-shadow:inset 0 0 18px rgba(0,123,255,.08)}
+.catalog-search:focus-within,.category-wrap:focus-within{border-color:#ff3157!important;box-shadow:0 0 0 2px rgba(255,49,87,.2),inset 0 0 18px rgba(0,123,255,.08)}
+.game-card{padding:8px!important;border:1px solid #1769d8!important;border-radius:15px!important;background:linear-gradient(145deg,#10285a,#091638)!important;box-shadow:0 8px 22px rgba(0,0,0,.28),inset 0 0 0 1px rgba(0,153,255,.08)!important}
+.game-card:hover,.game-card:focus-visible{border-color:#ff3157!important;box-shadow:0 10px 26px rgba(0,0,0,.35),0 0 16px rgba(255,49,87,.2)!important}
+.card-image{height:auto!important;aspect-ratio:1.48;border:1px solid rgba(25,181,255,.4)!important;border-radius:9px!important;background:#050d25!important}
+.card-body{padding:9px 2px 2px!important}.card-body h2{font-size:13px!important;line-height:1.4!important}.card-body p{display:none}
+.catalog-heading h2:after{background:#ff3157!important;box-shadow:0 0 12px #ff3157!important}
+.result-count{border-color:#1769d8}
+@media(max-width:1250px){.card-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:950px){.card-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:680px){.catalog-nav{top:9px;gap:2px;padding:4px}.catalog-nav-link{min-width:61px;height:32px;padding:0 7px;font-size:11px}.catalog-nav .catalog-settings-button{width:32px;height:32px}.content{padding:68px 12px 45px!important}.card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
-<body>
+<body class="apps-page">
 <div class="page-bg"></div>
 <div class="page-transition" id="pageTransition" aria-hidden="true"><div class="transition-brand"><i class="bi bi-controller"></i><span>Unblocked <b>Games</b></span></div><div class="transition-spinner"></div><p>Loading your library...</p></div>
 
-<header class="site-header">
-  <a class="brand" href="/unb/games.html" aria-label="Games home">
-    <span class="brand-title">Unblocked <b>Games</b></span>
-  </a>
-  <div class="header-search-actions">
-    <label class="catalog-search navbar-search">
-      <i class="bi bi-search" aria-hidden="true"></i>
-      <input id="catalogSearch" type="search" placeholder="Search through apps..." autocomplete="off" aria-label="Search apps">
-    </label>
-    <button class="nav-icon-btn" id="refreshLibrary" type="button" aria-label="Refresh apps" title="Refresh apps"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span>Refresh</span></button>
-  </div>
+<nav class="catalog-nav" aria-label="Main navigation">
+  <a class="catalog-nav-link" href="./home.html"><i class="bi bi-house-fill" aria-hidden="true"></i><span>Home</span></a>
+  <a class="catalog-nav-link" href="./games.html"><i class="bi bi-controller" aria-hidden="true"></i><span>Games</span></a>
+  <a class="catalog-nav-link active" href="./apps.html" aria-current="page"><i class="bi bi-grid-1x2-fill" aria-hidden="true"></i><span>Apps</span></a>
+  <button class="catalog-settings-button" id="dockSettingsBtn" type="button" aria-label="Open settings" aria-haspopup="dialog" aria-controls="settingsPopover" title="Settings">
+    <i class="bi bi-gear-fill" aria-hidden="true"></i>
+  </button>
+</nav>
+
+<header class="site-header legacy-header" aria-hidden="true">
+  <button class="nav-icon-btn" id="refreshLibrary" type="button" aria-label="Refresh library"><i class="bi bi-arrow-clockwise"></i><span>Refresh</span></button>
   <input id="loadDataInput" type="file" accept="application/json,.json" hidden>
 </header>
 
@@ -33,12 +58,6 @@
     <div class="settings-popover-head">
       <div><strong id="settingsTitle">Settings</strong><small>Personalize your library</small></div>
       <button id="settingsClose" type="button" aria-label="Close settings"><i class="bi bi-x-lg"></i></button>
-    </div>
-    <div class="settings-row">
-      <span><i class="bi bi-palette-fill"></i> Accent color</span>
-      <select id="accentSelect" aria-label="Accent color">
-        <option value="green">Green</option><option value="purple">Purple</option><option value="blue">Blue</option><option value="red">Red</option><option value="amber">Amber</option>
-      </select>
     </div>
     <div class="settings-row background-setting">
       <span><i class="bi bi-image"></i> Custom background</span>
@@ -51,7 +70,13 @@
     <div class="settings-row">
       <span><i class="bi bi-shield-check"></i> Proxy engine</span>
       <select id="proxySelect" aria-label="Proxy engine">
-        <option value="utopia">Rey 8-bitGames / Ultraviolet</option><option value="direct">Direct / No proxy</option>
+        <option value="utopia">8-bitGames proxy</option><option value="direct">Direct / No proxy</option>
+      </select>
+    </div>
+    <div class="settings-row">
+      <span><i class="bi bi-search"></i> Search engine</span>
+      <select id="searchEngineSelect" aria-label="Search engine">
+        <option value="google">Google</option><option value="bing">Bing</option><option value="duckduckgo">DuckDuckGo</option><option value="brave">Brave Search</option>
       </select>
     </div>
     <div class="settings-data-actions">
@@ -63,19 +88,12 @@
 </div>
 
 <div class="library-layout">
-<aside class="library-sidebar">
-  <nav class="sidebar-nav" aria-label="Main navigation">
-    <a class="sidebar-link" id="gamesTab" href="/unb/games.html" aria-label="Games" title="Games"><i class="bi bi-controller"></i><span>Games</span></a>
-    <a class="sidebar-link" id="appsTab" href="/unb/apps.html" aria-label="Apps" title="Apps"><i class="bi bi-grid-1x2-fill"></i><span>Apps</span></a>
-    <button class="sidebar-link" id="settingsBtn" type="button" aria-label="Settings" title="Settings"><i class="bi bi-gear-fill"></i><span>Settings</span></button>
-  </nav>
-</aside>
 <main class="content">
   <section class="hero">
     <div>
-      <div class="eyebrow" id="eyebrow">GAMES</div>
+      <div class="eyebrow" id="eyebrow">APPS</div>
       <h1 id="pageTitle">Library</h1>
-      <p id="pageSubtitle">Choose a game to start playing.</p>
+      <p id="pageSubtitle">Choose an app to open.</p>
     </div>
     <div class="result-count"><span id="resultCount">0</span> results</div>
   </section>
@@ -87,9 +105,13 @@
         <option value="All">All Categories</option>
       </select>
     </label>
+    <label class="catalog-search dock-search">
+      <i class="bi bi-search" aria-hidden="true"></i>
+      <input id="catalogSearch" type="search" placeholder="Search through apps..." autocomplete="off" aria-label="Search apps">
+    </label>
   </section>
 
-  <div class="catalog-heading"><h2 id="catalogHeading">All Games</h2><span id="resultLabel">Browse the full library</span></div>
+  <div class="catalog-heading"><h2 id="catalogHeading">All Apps</h2><span id="resultLabel">Browse the full app library</span></div>
   <section id="grid" class="card-grid" aria-live="polite"></section>
   <div id="emptyState" class="empty-state" hidden>
     <i class="bi bi-search"></i>
@@ -99,174 +121,223 @@
 </main>
 </div>
 
-<div id="gameModal" class="game-modal" hidden role="dialog" aria-modal="true" aria-label="Game player">
-  <div class="game-modal-window">
-    <div class="game-modal-bar"><strong id="gameModalTitle">Playing game</strong><div class="game-modal-actions"><button id="gameRefresh" type="button" aria-label="Refresh app"><i class="bi bi-arrow-clockwise"></i><span>Refresh</span></button><button id="gameFullscreen" type="button" aria-label="Fullscreen"><i class="bi bi-fullscreen"></i><span>Fullscreen</span></button><button id="gameClose" type="button" aria-label="Close app"><i class="bi bi-x-lg"></i><span>Close</span></button></div></div>
-    <iframe id="gameModalFrame" title="Game" frameborder="0" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write; accelerometer; gyroscope; web-share" allowfullscreen referrerpolicy="no-referrer"></iframe>
-  </div>
+<div id="appModal" class="game-modal app-modal" hidden role="dialog" aria-modal="true" aria-label="App browser">
+  <iframe id="appModalFrame" title="App browser" frameborder="0" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write; accelerometer; gyroscope; web-share" allowfullscreen referrerpolicy="no-referrer"></iframe>
 </div>
 <script>
-const PAGE = location.pathname.endsWith('/apps.html') ? 'apps' : 'games';
-const pageTransition=document.getElementById('pageTransition');
-document.querySelectorAll('.sidebar-link[href]').forEach(link=>link.addEventListener('click',e=>{
- const target=new URL(link.href,location.href);
- if(target.pathname===location.pathname)return;
- e.preventDefault();pageTransition.classList.add('show');
- window.setTimeout(()=>location.href=target.href,180);
-}));
-const state = { games: [], apps: [] };
-const grid = document.getElementById('grid');
-const catalogSearch = document.getElementById('catalogSearch');
-const categorySelect = document.getElementById('categorySelect');
-const resultCount = document.getElementById('resultCount');
-const emptyState = document.getElementById('emptyState');
-const pageTitle = document.getElementById('pageTitle');
-const pageSubtitle = document.getElementById('pageSubtitle');
-const eyebrow = document.getElementById('eyebrow');
-const settingsBtn = document.getElementById('settingsBtn');
-const settingsPopover = document.getElementById('settingsPopover');
-const settingsClose = document.getElementById('settingsClose');
-const accentSelect = document.getElementById('accentSelect');
-const proxySelect = document.getElementById('proxySelect');
-const saveDataBtn = document.getElementById('saveDataBtn');
-const loadDataBtn = document.getElementById('loadDataBtn');
-const loadDataInput = document.getElementById('loadDataInput');
-const homeSettingsBtn = document.getElementById('homeSettingsBtn');
-document.getElementById('refreshLibrary').addEventListener('click',()=>location.reload());
-function escapeHTML(value='') { return String(value).replace(/[&<>\'\"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[ch])); }
-function faviconFor(url) { try { return `https://www.google.com/s2/favicons?sz=128&domain=${encodeURIComponent(new URL(url).hostname)}`; } catch (_) { return ''; } }
-function populateCategories() {
- const vals = new Set(); state[PAGE].forEach(item => (item.categories||[]).forEach(c=>vals.add(c)));
- categorySelect.innerHTML='<option value="All">All categories</option>'+[...vals].sort((a,b)=>a.localeCompare(b)).map(c=>`<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');
-}
-function cardHTML(item) {
- const url=escapeHTML(item.url||''), name=escapeHTML(item.name||'Untitled');
- const useProxy=item.proxy===true||item.proxy==='true'||item.proxy===undefined;
- const image=escapeHTML(item.image||item.thumbnail||faviconFor(item.url));
- const fallback=escapeHTML(faviconFor(item.url?.startsWith('http')?item.url:`${location.origin}${item.url||''}`));
- return `<article class="game-card" data-url="${url}" data-name="${name}" data-proxy="${useProxy}" tabindex="0" role="button"><div class="card-image"><img src="${image}" alt="${name}" loading="lazy" onerror="this.onerror=null;this.src='${fallback}'"></div><div class="card-body"><h2>${name}</h2><p>${(item.categories||[]).map(escapeHTML).join(' • ')|| (PAGE==='apps'?'App':'Game')}</p></div></article>`;
-}
-function render() {
- const items=state[PAGE], category=categorySelect.value;
- const query=catalogSearch.value.trim().toLowerCase();
- const filtered=items.filter(item=>{
-  const searchable=`${item.name||''} ${(item.categories||[]).join(' ')}`.toLowerCase();
-  return searchable.includes(query)&&(category==='All'||(item.categories||[]).includes(category));
- });
- grid.innerHTML=filtered.map(cardHTML).join(''); resultCount.textContent=filtered.length;
- emptyState.hidden=filtered.length!==0;
- document.getElementById('catalogHeading').textContent=PAGE==='apps'?'All Apps':'All Games';
- document.getElementById('resultLabel').textContent=PAGE==='apps'?'Browse the full app library':'Browse the full game library';
- eyebrow.textContent=PAGE.toUpperCase(); pageTitle.textContent=PAGE==='apps'?'Browse Apps':'Browse Games';
- pageSubtitle.textContent=PAGE==='apps'?'Open apps through the site player.':'Choose a game to start playing.';
- document.getElementById('gamesTab').classList.toggle('active',PAGE==='games');
- document.getElementById('appsTab').classList.toggle('active',PAGE==='apps');
-}
-function openBlankPlayerTab(playerUrl,title) {
- const popup=window.open('about:blank','_blank');
- if(!popup) return false;
- const playerDocument=popup.document;
- playerDocument.title='about:blank';
- playerDocument.documentElement.style.cssText='width:100%;height:100%;';
- playerDocument.body.style.cssText='display:flex;flex-direction:column;width:100%;height:100%;margin:0;overflow:hidden;background:#05090f;color:#edf4ff;font:600 14px system-ui,sans-serif;';
- const chrome=playerDocument.createElement('header');
- chrome.style.cssText='display:flex;flex:none;align-items:center;gap:8px;height:48px;padding:0 12px;background:#111923;color:#edf4ff;border-bottom:1px solid #293d55;';
- const buttonStyle='border:1px solid #293d55;border-radius:8px;background:#1b2a3c;color:#edf4ff;padding:7px 12px;font:inherit;cursor:pointer;';
- const playerFrame=playerDocument.createElement('iframe');
- playerFrame.title=title||'App';
- playerFrame.allow='fullscreen; autoplay; gamepad; clipboard-read; clipboard-write; accelerometer; gyroscope; web-share';
- playerFrame.allowFullscreen=true;
- playerFrame.referrerPolicy='no-referrer';
- playerFrame.style.cssText='display:block;flex:1;width:100%;min-height:0;border:0;background:#000;';
- playerFrame.addEventListener('load',()=>{
-  try{
-   const appDocument=playerFrame.contentDocument;
-   const browserChrome=appDocument?.getElementById('appBrowser');
-   const appFrame=appDocument?.getElementById('playerFrame');
-   if(browserChrome)browserChrome.hidden=true;
-   if(appFrame)appFrame.style.height='100%';
-  }catch(error){console.error('Could not hide the embedded app browser controls:',error);}
- },{once:true});
- const refreshButton=playerDocument.createElement('button');
- refreshButton.type='button';
- refreshButton.textContent='Refresh';
- refreshButton.setAttribute('aria-label','Refresh app');
- refreshButton.style.cssText=buttonStyle;
- refreshButton.addEventListener('click',()=>{playerFrame.src=playerUrl;});
- const homeButton=playerDocument.createElement('button');
- homeButton.type='button';
- homeButton.textContent='Home';
- homeButton.setAttribute('aria-label','Apps home');
- homeButton.style.cssText=buttonStyle;
- homeButton.addEventListener('click',()=>{playerFrame.src='/unb/apps.html';});
- const addressBar=playerDocument.createElement('input');
- addressBar.type='text';
- addressBar.value='about:blank';
- addressBar.readOnly=true;
- addressBar.setAttribute('aria-label','Current address');
- addressBar.style.cssText='flex:1;min-width:0;height:36px;padding:0 12px;border:1px solid #293d55;border-radius:18px;background:#1b2a3c;color:#edf4ff;font:inherit;';
- const fullscreenButton=playerDocument.createElement('button');
- fullscreenButton.type='button';
- fullscreenButton.textContent='Fullscreen';
- fullscreenButton.setAttribute('aria-label','Fullscreen');
- fullscreenButton.style.cssText=buttonStyle;
- fullscreenButton.addEventListener('click',()=>{if(playerFrame.requestFullscreen)playerFrame.requestFullscreen().catch(error=>console.error('Could not enter fullscreen:',error));});
- chrome.append(refreshButton,homeButton,addressBar,fullscreenButton);
- playerDocument.body.replaceChildren(chrome,playerFrame);
- playerFrame.src=playerUrl;
- return true;
-}
-function openItem(card) {
- const useProxy=card.dataset.proxy!=='false', type=PAGE==='apps'?'app':'game', player='player-file.html', source=useProxy?'url':'file';
- const query=`type=${type}&${source}=${encodeURIComponent(card.dataset.url)}&proxy=${useProxy}&title=${encodeURIComponent(card.dataset.name||'Game')}`;
- const playerUrl=`/unb/${player}?${query}`;
- if(openBlankPlayerTab(playerUrl, card.dataset.name||'Game'))return;
- document.getElementById('gameModalTitle').textContent=card.dataset.name||'Playing game';
- gameFrame.src=playerUrl;
- gameModal.hidden=false;
- document.body.classList.add('game-modal-open');
- document.getElementById('gameClose').focus();
-}
-const gameModal=document.getElementById('gameModal'), gameFrame=document.getElementById('gameModalFrame');
-function closeGameModal(){gameModal.hidden=true;gameFrame.onload=null;gameFrame.src='about:blank';document.body.classList.remove('game-modal-open');}
-document.getElementById('gameClose').addEventListener('click',closeGameModal);
-document.getElementById('gameRefresh').addEventListener('click',()=>{if(gameFrame.src&&gameFrame.src!=='about:blank')gameFrame.src=gameFrame.src;});
-document.getElementById('gameFullscreen').addEventListener('click',()=>{const frame=document.getElementById('gameModalFrame');if(frame.requestFullscreen)frame.requestFullscreen().catch(()=>{});});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!gameModal.hidden)closeGameModal();if(e.key==='Escape'&&!settingsPopover.hidden)settingsPopover.hidden=true;});
-categorySelect.addEventListener('change',render);
-catalogSearch.addEventListener('input',render);
-grid.addEventListener('click',e=>{const card=e.target.closest('.game-card');if(card)openItem(card);});
-grid.addEventListener('keydown',e=>{const card=e.target.closest('.game-card');if(card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openItem(card);}});
-const themes=['green','purple','blue','red','amber'];
-function applyTheme(theme){const selectedTheme=themes.includes(theme)?theme:'blue';document.documentElement.dataset.theme=selectedTheme;accentSelect.value=selectedTheme;}
-function readPreference(key){
- let value=null;
- try{value=localStorage.getItem(key);}catch(error){console.warn(`Could not read ${key} from local storage.`,error);}
- if(value)return value;
- try{return window.opener?.localStorage.getItem(key)||null;}catch(error){console.warn(`Could not read ${key} from the opener.`,error);return null;}
-}
-applyTheme(readPreference('ug_theme')||'blue');
-window.addEventListener('storage',event=>{if(event.key==='ug_theme')applyTheme(event.newValue);});
-const backgroundInput=document.getElementById('backgroundInput'), backgroundReset=document.getElementById('backgroundReset');
-function applyCustomBackground(data){if(data){document.documentElement.style.setProperty('--custom-bg-image',`url("${data}")`);document.body.classList.add('has-custom-background');}else{document.documentElement.style.removeProperty('--custom-bg-image');document.body.classList.remove('has-custom-background');}}
-try{applyCustomBackground(localStorage.getItem('ug_custom_background'));}catch(e){}
-backgroundInput?.addEventListener('change',()=>{const file=backgroundInput.files?.[0];if(!file)return;if(!['image/png','image/jpeg','image/webp'].includes(file.type)){alert('Choose a PNG, JPG, or WebP image.');backgroundInput.value='';return;}if(file.size>3*1024*1024){alert('Please choose an image under 3 MB.');backgroundInput.value='';return;}const reader=new FileReader();reader.onload=()=>{try{localStorage.setItem('ug_custom_background',reader.result);applyCustomBackground(reader.result);}catch(e){alert('This image is too large for browser storage. Try a smaller image.');}};reader.readAsDataURL(file);});
-backgroundReset?.addEventListener('click',()=>{localStorage.removeItem('ug_custom_background');applyCustomBackground(null);if(backgroundInput)backgroundInput.value='';});
-settingsBtn.addEventListener('click',e=>{e.stopPropagation();settingsPopover.hidden=!settingsPopover.hidden;});
-settingsClose.addEventListener('click',()=>settingsPopover.hidden=true);
-settingsPopover.addEventListener('click',e=>{if(e.target===settingsPopover)settingsPopover.hidden=true;});
-homeSettingsBtn.addEventListener('click',()=>{settingsPopover.hidden=true;location.href='/unb/games.html';});
-accentSelect.addEventListener('change',()=>{applyTheme(accentSelect.value);localStorage.setItem('ug_theme',accentSelect.value);});
-const savedProxy=readPreference('ug_proxy')||'utopia';proxySelect.value=['utopia','direct'].includes(savedProxy)?savedProxy:'utopia';proxySelect.addEventListener('change',()=>localStorage.setItem('ug_proxy',proxySelect.value));
-function collectSaveData(){return {format:'unblocked-games-save',version:1,savedAt:new Date().toISOString(),settings:{theme:localStorage.getItem('ug_theme')||'blue',proxy:localStorage.getItem('ug_proxy')||'utopia',customBackground:localStorage.getItem('ug_custom_background')||'',reduceMotion:localStorage.getItem('ug_reduce_motion')==='1',compactSidebar:localStorage.getItem('ug_compact_sidebar')==='1',searchEngine:localStorage.getItem('ug_search_engine')||'google'}};}
-saveDataBtn.addEventListener('click',()=>{try{const blob=new Blob([JSON.stringify(collectSaveData(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='unblocked-games-data.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}catch(err){alert('Export failed: '+(err.message||'Unable to create the backup file.'));}});
-loadDataBtn.addEventListener('click',()=>loadDataInput.click());
-loadDataInput.addEventListener('change',async()=>{const file=loadDataInput.files?.[0];loadDataInput.value='';if(!file)return;try{const data=JSON.parse(await file.text());if(!data||data.format!=='unblocked-games-save'||data.version!==1)throw Error('This is not a valid site backup file.');const st=data.settings||{};if(st.theme&&!themes.includes(st.theme))throw Error('Invalid theme.');if(st.proxy&&!['utopia','direct'].includes(st.proxy))throw Error('Invalid proxy.');if(st.theme){localStorage.setItem('ug_theme',st.theme);applyTheme(st.theme);}if(st.proxy){localStorage.setItem('ug_proxy',st.proxy);proxySelect.value=st.proxy;}if(typeof st.customBackground==='string'){if(st.customBackground)localStorage.setItem('ug_custom_background',st.customBackground);else localStorage.removeItem('ug_custom_background');applyCustomBackground(st.customBackground||null);}if(typeof st.reduceMotion==='boolean'){localStorage.setItem('ug_reduce_motion',st.reduceMotion?'1':'0');document.documentElement.classList.toggle('reduce-motion',st.reduceMotion);}if(typeof st.compactSidebar==='boolean'){localStorage.setItem('ug_compact_sidebar',st.compactSidebar?'1':'0');document.documentElement.classList.toggle('compact-sidebar',st.compactSidebar);}if(st.searchEngine)localStorage.setItem('ug_search_engine',st.searchEngine);alert('Backup imported successfully.');}catch(err){alert(err.message||'Could not import that file.');}});
-document.addEventListener('click',e=>{if(!settingsPopover.hidden&&!settingsPopover.contains(e.target)&&!settingsBtn.contains(e.target))settingsPopover.hidden=true;});
-render();
-emptyState.hidden=false;
-emptyState.innerHTML='<h2>Loading apps...</h2>';
-fetch(PAGE==='apps'?'./apps.json':'./miscG.json').then(r=>r.ok?r.json():Promise.reject()).then(data=>{state[PAGE]=Array.isArray(data)?data:[];populateCategories();render();if(state[PAGE].length===0)emptyState.innerHTML='<h2>No apps available</h2>';}).catch(()=>{grid.innerHTML='';emptyState.hidden=false;emptyState.innerHTML='<i class="bi bi-exclamation-circle"></i><h2>Could not load library</h2><p>Please refresh the page.</p>';});
+  // Floating dock clock (local device time/date).
+  function updateDockClock(){
+    const now = new Date();
+    const time = document.getElementById('dockTime');
+    const date = document.getElementById('dockDate');
+    if(time) time.textContent = now.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+    if(date) date.textContent = now.toLocaleDateString([], {month:'2-digit', day:'2-digit', year:'numeric'});
+  }
+  updateDockClock(); setInterval(updateDockClock, 1000);
+
+  const PAGE = 'apps';
+  const state = { apps: [] };
+  const pageTransition = document.getElementById('pageTransition');
+  const grid = document.getElementById('grid');
+  const catalogSearch = document.getElementById('catalogSearch');
+  const categorySelect = document.getElementById('categorySelect');
+  const resultCount = document.getElementById('resultCount');
+  const emptyState = document.getElementById('emptyState');
+  const pageTitle = document.getElementById('pageTitle');
+  const pageSubtitle = document.getElementById('pageSubtitle');
+  const eyebrow = document.getElementById('eyebrow');
+  const proxySelect = document.getElementById('proxySelect');
+  const searchEngineSelect = document.getElementById('searchEngineSelect');
+  document.getElementById('refreshLibrary').addEventListener('click', () => location.reload());
+
+  function escapeHTML(value = '') {
+    return String(value).replace(/[&<>\'\"]/g, character => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+    }[character]));
+  }
+
+  function faviconFor(url) {
+    try {
+      return `https://www.google.com/s2/favicons?sz=128&domain=${encodeURIComponent(new URL(url, location.href).hostname)}`;
+    } catch (error) {
+      console.warn('Could not create an app icon URL.', error);
+      return '';
+    }
+  }
+
+  function populateCategories() {
+    const categories = new Set();
+    state[PAGE].forEach(item => (item.categories || []).forEach(category => categories.add(category)));
+    categorySelect.innerHTML = '<option value="All">All categories</option>' +
+      [...categories].sort((a, b) => a.localeCompare(b)).map(category =>
+        `<option value="${escapeHTML(category)}">${escapeHTML(category)}</option>`
+      ).join('');
+  }
+
+  function render() {
+    const items = state[PAGE];
+    const category = categorySelect.value;
+    const query = catalogSearch.value.trim().toLowerCase();
+    const filtered = items.filter(item => {
+      const searchable = `${item.name || ''} ${(item.categories || []).join(' ')}`.toLowerCase();
+      return searchable.includes(query) && (category === 'All' || (item.categories || []).includes(category));
+    });
+    grid.innerHTML = filtered.map(item => {
+      const url = escapeHTML(item.url || '');
+      const name = escapeHTML(item.name || 'Untitled');
+      const image = escapeHTML(item.image || item.thumbnail || faviconFor(item.url || ''));
+      const useProxy = item.proxy === true || item.proxy === 'true' || item.proxy === undefined;
+      return `<article class="game-card" data-url="${url}" data-name="${name}" data-proxy="${String(useProxy)}" data-about-blank="${item.aboutBlank === true}" aria-label="${name}" tabindex="0" role="button"><div class="card-image"><img src="${image}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${escapeHTML(faviconFor(item.url || ''))}'"></div><div class="card-body"><h2>${name}</h2></div></article>`;
+    }).join('');
+
+    resultCount.textContent = filtered.length;
+    emptyState.hidden = filtered.length !== 0;
+    document.getElementById('catalogHeading').textContent = 'All Apps';
+    document.getElementById('resultLabel').textContent = 'Browse the full app library';
+    eyebrow.textContent = 'APPS';
+    pageTitle.textContent = 'Browse Apps';
+    pageSubtitle.textContent = 'Choose an app to open.';
+  }
+
+  document.querySelectorAll('.sidebar-link[href]').forEach(link => {
+    link.addEventListener('click', event => {
+      const target = new URL(link.href, location.href);
+      if (target.href === location.href) return;
+      event.preventDefault();
+      pageTransition.classList.add('show');
+      window.setTimeout(() => location.href = target.href, 180);
+    });
+  });
+
+  let savedProxy = 'utopia';
+  try {
+    savedProxy = localStorage.getItem('ug_proxy') || savedProxy;
+  } catch (error) {
+    console.warn('Could not read the saved proxy setting.', error);
+  }
+  proxySelect.value = ['utopia', 'direct'].includes(savedProxy) ? savedProxy : 'utopia';
+  proxySelect.addEventListener('change', () => localStorage.setItem('ug_proxy', proxySelect.value));
+
+  const appModal = document.getElementById('appModal');
+  const appFrame = document.getElementById('appModalFrame');
+  function openAboutBlankApp(playerUrl, title) {
+    const playerTab = window.open('about:blank', '_blank');
+    if (!playerTab) {
+      alert('Please allow pop-ups to open Google in a new tab.');
+      return;
+    }
+
+    const playerDocument = playerTab.document;
+    playerDocument.documentElement.style.cssText = 'width:100%;height:100%;';
+    playerDocument.body.style.cssText = 'width:100%;height:100%;margin:0;overflow:hidden;background:#000;';
+    playerDocument.title = title;
+
+    const playerFrame = playerDocument.createElement('iframe');
+    playerFrame.title = title;
+    playerFrame.allow = 'fullscreen; autoplay; gamepad; clipboard-read; clipboard-write; accelerometer; gyroscope; web-share';
+    playerFrame.allowFullscreen = true;
+    playerFrame.referrerPolicy = 'no-referrer';
+    playerFrame.style.cssText = 'display:block;width:100%;height:100%;border:0;background:#000;';
+    playerTab.addEventListener('message', event => {
+      if (event.origin === location.origin && event.source === playerFrame.contentWindow && event.data?.type === 'close-app-player') {
+        playerTab.close();
+      }
+    });
+    playerDocument.body.replaceChildren(playerFrame);
+    playerFrame.src = playerUrl;
+  }
+  function openItem(card) {
+    const useProxy = proxySelect.value !== 'direct' && card.dataset.proxy !== 'false';
+    const source = useProxy ? 'url' : 'file';
+    const title = card.dataset.name || 'App';
+    const query = `type=app&${source}=${encodeURIComponent(card.dataset.url || '')}&proxy=${useProxy}&title=${encodeURIComponent(title)}`;
+    const playerUrl = `/unb/player-file.html?${query}`;
+    if (card.dataset.aboutBlank === 'true') {
+      openAboutBlankApp(playerUrl, title);
+      return;
+    }
+    appFrame.src = playerUrl;
+    appModal.hidden = false;
+    document.body.classList.add('game-modal-open');
+    appFrame.focus();
+  }
+  function closeAppModal() {
+    appModal.hidden = true;
+    appFrame.src = 'about:blank';
+    document.body.classList.remove('game-modal-open');
+  }
+  window.addEventListener('message', event => {
+    if (event.origin === location.origin && event.source === appFrame.contentWindow && event.data?.type === 'close-app-player') closeAppModal();
+  });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && !appModal.hidden) closeAppModal(); });
+  appModal.addEventListener('click', event => { if (event.target === appModal) closeAppModal(); });
+
+  categorySelect.addEventListener('change', render);
+  catalogSearch.addEventListener('input', render);
+  grid.addEventListener('click', event => {
+    const card = event.target.closest('.game-card');
+    if (!card) return;
+    openItem(card);
+  });
+  grid.addEventListener('keydown', event => {
+    const card = event.target.closest('.game-card');
+    if (card && (event.key === 'Enter' || event.key === ' ')) {
+      event.preventDefault();
+      openItem(card);
+    }
+  });
+
+  const settingsPopover = document.getElementById('settingsPopover');
+  const settingsClose = document.getElementById('settingsClose');
+  const dockSettingsBtn = document.getElementById('dockSettingsBtn');
+  const settingsBtn = document.getElementById('settingsBtn');
+  const homeSettingsBtn = document.getElementById('homeSettingsBtn');
+  const backgroundInput = document.getElementById('backgroundInput');
+  const backgroundReset = document.getElementById('backgroundReset');
+  if (location.hash === '#settings') settingsPopover.hidden = false;
+  function setCustomBackground(data) {
+    if (data) {
+      document.documentElement.style.setProperty('--custom-bg-image', `url("${data}")`);
+      document.body.classList.add('has-custom-background');
+    } else {
+      document.documentElement.style.removeProperty('--custom-bg-image');
+      document.body.classList.remove('has-custom-background');
+    }
+  }
+  try {
+    const savedBackground = localStorage.getItem('ug_custom_background');
+    if (savedBackground) setCustomBackground(savedBackground);
+    if (proxySelect) proxySelect.value = localStorage.getItem('ug_proxy') || 'utopia';
+    if (searchEngineSelect) searchEngineSelect.value = localStorage.getItem('ug_search_engine') || 'google';
+  } catch (_) {}
+  function toggleSettings(event) { if (event) event.stopPropagation(); settingsPopover.hidden = !settingsPopover.hidden; }
+  if (dockSettingsBtn) dockSettingsBtn.addEventListener('click', toggleSettings);
+  if (settingsBtn) settingsBtn.addEventListener('click', toggleSettings);
+  if (settingsClose) settingsClose.addEventListener('click', () => settingsPopover.hidden = true);
+  settingsPopover.addEventListener('click', event => { if (event.target === settingsPopover) settingsPopover.hidden = true; });
+  document.addEventListener('click', event => { if (!settingsPopover.hidden && !settingsPopover.contains(event.target) && !(settingsBtn && settingsBtn.contains(event.target)) && !(dockSettingsBtn && dockSettingsBtn.contains(event.target))) settingsPopover.hidden = true; });
+  if (homeSettingsBtn) homeSettingsBtn.addEventListener('click', () => { location.href = './home.html'; });
+  if (proxySelect) proxySelect.addEventListener('change', () => { try { localStorage.setItem('ug_proxy', proxySelect.value); } catch (_) {} });
+  if (searchEngineSelect) searchEngineSelect.addEventListener('change', () => { try { localStorage.setItem('ug_search_engine', searchEngineSelect.value); } catch (error) { console.warn('Could not save the selected search engine.', error); } });
+  if (backgroundInput) backgroundInput.addEventListener('change', () => {
+    const file = backgroundInput.files && backgroundInput.files[0]; if (!file) return;
+    if (!['image/png','image/jpeg','image/webp'].includes(file.type) || file.size > 3 * 1024 * 1024) { alert('Choose a PNG, JPG, or WebP image under 3 MB.'); backgroundInput.value = ''; return; }
+    const reader = new FileReader(); reader.onload = () => { try { localStorage.setItem('ug_custom_background', reader.result); setCustomBackground(reader.result); } catch (_) { alert('This image is too large to save.'); } }; reader.readAsDataURL(file);
+  });
+  if (backgroundReset) backgroundReset.addEventListener('click', () => { try { localStorage.removeItem('ug_custom_background'); } catch (_) {} setCustomBackground(null); });
+
+  fetch(PAGE === 'apps' ? './apps.json' : './miscG.json')
+    .then(response => response.ok ? response.json() : Promise.reject(new Error(`Could not load ${PAGE}`)))
+    .then(items => {
+    state[PAGE] = Array.isArray(items) ? items : [];
+    populateCategories();
+    render();
+  }).catch(() => {
+    grid.innerHTML = '';
+    emptyState.hidden = false;
+    emptyState.innerHTML = '<i class="bi bi-exclamation-circle"></i><h2>Could not load library</h2><p>Please refresh the page.</p>';
+  });
 </script>
+<script src="./settings.js"></script>
 </body>
 </html>

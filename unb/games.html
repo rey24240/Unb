@@ -6,70 +6,85 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Unblocked Games</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-<link rel="stylesheet" href="./index.css?v=cards20261009">
+<link rel="stylesheet" href="./index.css?v=filters20261106">
+<link rel="stylesheet" href="./site-theme.css?v=20261029">
+<style>html,body,button,input,select,textarea,.settings-link,.settings-row,.game-card,.catalog-heading,.settings-dialog{font-family:"Manrope",sans-serif!important}body{font-size:11px}.game-card h2,.catalog-heading h2{line-height:1.6}.game-card h2{font-size:13px!important}.game-card p,.catalog-heading span,.settings-row,.settings-link{font-size:10px!important}.content{padding-top:28px!important;padding-bottom:32px!important}@media(max-width:600px){.content{padding:18px 12px 45px!important}}</style>
+<style>
+:root{--bg:#06102c;--panel:#0d1d46;--panel2:#142c63;--edge:#2558b2;--text:#f4f8ff;--dim:#9bbaff;--green:#19b5ff;--green2:#ff3157;--accent-rgb:18,139,255}
+body.games-page{background:#06102c!important}
+.page-bg{background-image:linear-gradient(to bottom,rgba(6,16,44,.12),#06102c 96%),radial-gradient(circle at 16% 18%,rgba(0,153,255,.28),transparent 36%),radial-gradient(circle at 84% 78%,rgba(255,34,82,.2),transparent 34%),repeating-linear-gradient(0deg,transparent 0 47px,rgba(93,157,255,.055) 48px),repeating-linear-gradient(90deg,transparent 0 47px,rgba(93,157,255,.055) 48px)!important;background-size:auto,auto,auto,48px 48px,48px 48px!important;background-position:center,center,center,left top,left top!important;background-repeat:no-repeat,no-repeat,no-repeat,repeat,repeat!important}
+.catalog-nav{position:fixed;z-index:9001;top:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;width:max-content;max-width:calc(100vw - 24px);padding:5px 6px;border:1px solid #1976ff;border-radius:15px;background:rgba(5,15,43,.96);box-shadow:0 8px 30px rgba(0,0,0,.4),0 0 22px rgba(0,144,255,.2);backdrop-filter:blur(16px)}
+.catalog-nav-link{display:flex;align-items:center;justify-content:center;gap:7px;min-width:70px;height:34px;padding:0 10px;border:1px solid transparent;border-radius:10px;text-decoration:none;font-size:12px;font-weight:700;transition:background .15s,border-color .15s}
+.catalog-nav-link i{font-size:14px}
+.catalog-nav-link:hover{background:#102b60;border-color:#168bff}
+body.games-page :is(.catalog-nav-link.active,#site-theme-text){color:#fff!important;background:#ff3157!important;border-color:#ff3157!important;box-shadow:0 0 14px rgba(255,49,87,.3)}
+.catalog-nav .catalog-settings-button{width:34px;height:34px;margin-left:3px;border-color:#ff3157!important;border-radius:10px;background:#ff3157!important}
+body.games-page :is(.catalog-nav .catalog-settings-button,#site-theme-text),body.games-page :is(.catalog-nav .catalog-settings-button i,#site-theme-text){color:#fff!important}
+.content{padding-top:76px!important;padding-bottom:32px!important}
+.catalog-search,.category-wrap{border-color:#1769d8!important;background:linear-gradient(135deg,#0b1d49,#0a173b)!important;box-shadow:inset 0 0 18px rgba(0,123,255,.08)}
+.catalog-search:focus-within,.category-wrap:focus-within{border-color:#ff3157!important;box-shadow:0 0 0 2px rgba(255,49,87,.2),inset 0 0 18px rgba(0,123,255,.08)}
+.game-card{border:1px solid #1769d8!important;border-radius:15px!important;background:linear-gradient(145deg,#10285a,#091638)!important;box-shadow:0 8px 22px rgba(0,0,0,.28),inset 0 0 0 1px rgba(0,153,255,.08)!important}
+.game-card:hover,.game-card:focus-visible{border-color:#ff3157!important;box-shadow:0 10px 26px rgba(0,0,0,.35),0 0 16px rgba(255,49,87,.2)!important}
+.card-image{border:1px solid rgba(25,181,255,.4)!important;background:#050d25!important}
+.catalog-heading h2:after{background:#ff3157!important;box-shadow:0 0 12px #ff3157!important}
+.result-count{border-color:#1769d8}
+@media(max-width:600px){.catalog-nav{top:9px;gap:2px;padding:4px}.catalog-nav-link{min-width:61px;height:32px;padding:0 7px;font-size:11px}.catalog-nav .catalog-settings-button{width:32px;height:32px}.content{padding:68px 12px 45px!important}}
+body.games-page{font-size:15px!important;scrollbar-color:#ff3157 #07132f;scrollbar-width:thin}
+html::-webkit-scrollbar{width:12px}
+html::-webkit-scrollbar-track{background:#07132f}
+html::-webkit-scrollbar-thumb{border:3px solid #07132f;border-radius:20px;background:#ff3157}
+html::-webkit-scrollbar-thumb:hover{background:#ff6b85}
+.catalog-nav-link{font-size:13px}
+.catalog-search input,.category-wrap select{font-size:15px!important}
+.catalog-heading h2{font-size:21px!important}
+.catalog-heading span,.result-count{font-size:13px!important}
+.catalog-nav-link:hover{background:#ff3157!important;border-color:#ff3157!important;box-shadow:0 0 14px rgba(255,49,87,.3)}
+body.games-page :is(.catalog-nav-link:hover,#site-theme-text){color:#fff!important}
+body.games-page button:hover,body.games-page select:hover,body.games-page .category-wrap:hover,body.games-page .catalog-search:hover,body.games-page .game-card:hover{border-color:#ff3157!important;box-shadow:0 0 14px rgba(255,49,87,.24)}
+body.games-page .settings-dialog{font-size:16px!important}
+body.games-page .settings-dialog .settings-popover-head strong{font-size:19px!important;line-height:1.5}
+body.games-page .settings-dialog .settings-popover-head small{font-size:14px!important}
+body.games-page .settings-dialog .settings-row{gap:14px}
+body.games-page .settings-dialog .settings-row span{font-size:15px!important;line-height:1.6}
+body.games-page .settings-dialog .settings-row select{min-height:46px;font-size:16px!important}
+</style>
 </head>
-<body>
+<body class="games-page">
 <div class="page-bg"></div>
 <div class="page-transition" id="pageTransition" aria-hidden="true"><div class="transition-brand"><i class="bi bi-controller"></i><span>Unblocked <b>Games</b></span></div><div class="transition-spinner"></div><p>Loading your library...</p></div>
 
-<header class="site-header">
-  <a class="brand" href="/unb/games.html" aria-label="Games home">
-    <span class="brand-title">Unblocked <b>Games</b></span>
-  </a>
-  <div class="header-search-actions">
-    <label class="catalog-search navbar-search">
-      <i class="bi bi-search" aria-hidden="true"></i>
-      <input id="catalogSearch" type="search" placeholder="Search through games..." autocomplete="off" aria-label="Search games">
-    </label>
-    <button class="nav-icon-btn" id="refreshLibrary" type="button" aria-label="Refresh games" title="Refresh games"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span>Refresh</span></button>
-  </div>
+<nav class="catalog-nav" aria-label="Main navigation">
+  <a class="catalog-nav-link" href="./home.html"><i class="bi bi-house-fill" aria-hidden="true"></i><span>Home</span></a>
+  <a class="catalog-nav-link active" href="./games.html" aria-current="page"><i class="bi bi-controller" aria-hidden="true"></i><span>Games</span></a>
+  <a class="catalog-nav-link" href="./apps.html"><i class="bi bi-grid-1x2-fill" aria-hidden="true"></i><span>Apps</span></a>
+  <button class="catalog-settings-button" id="catalogSettingsBtn" type="button" aria-label="Open settings to change the search engine" aria-haspopup="dialog" aria-controls="settingsPopover" title="Settings">
+    <i class="bi bi-gear-fill" aria-hidden="true"></i>
+  </button>
+</nav>
+
+<header class="site-header legacy-header" aria-hidden="true">
+  <button class="nav-icon-btn" id="refreshLibrary" type="button" aria-label="Refresh library"><i class="bi bi-arrow-clockwise"></i><span>Refresh</span></button>
   <input id="loadDataInput" type="file" accept="application/json,.json" hidden>
 </header>
 
 <div class="settings-popover" id="settingsPopover" hidden>
   <section class="settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="settings-popover-head">
-      <div><strong id="settingsTitle">Settings</strong><small>Personalize your library</small></div>
+      <div><strong id="settingsTitle">Search settings</strong><small>Choose your search engine</small></div>
       <button id="settingsClose" type="button" aria-label="Close settings"><i class="bi bi-x-lg"></i></button>
     </div>
     <div class="settings-row">
-      <span><i class="bi bi-palette-fill"></i> Accent color</span>
-      <select id="accentSelect" aria-label="Accent color">
-        <option value="green">Green</option><option value="purple">Purple</option><option value="blue">Blue</option><option value="red">Red</option><option value="amber">Amber</option>
+      <span><i class="bi bi-search"></i> Search engine</span>
+      <select id="searchEngineSelect" aria-label="Search engine">
+        <option value="google">Google</option><option value="bing">Bing</option><option value="duckduckgo">DuckDuckGo</option><option value="brave">Brave Search</option>
       </select>
     </div>
-    <div class="settings-row background-setting">
-      <span><i class="bi bi-image"></i> Custom background</span>
-      <div class="background-controls">
-        <label class="background-upload" for="backgroundInput">Choose image</label>
-        <input id="backgroundInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
-        <button class="background-reset" id="backgroundReset" type="button">Reset</button>
-      </div>
-    </div>
-    <div class="settings-row">
-      <span><i class="bi bi-shield-check"></i> Proxy engine</span>
-      <select id="proxySelect" aria-label="Proxy engine">
-        <option value="utopia">Rey 8-bitGames / Ultraviolet</option><option value="direct">Direct / No proxy</option>
-      </select>
-    </div>
-    <div class="settings-data-actions">
-      <button class="settings-link" id="loadDataBtn" type="button"><i class="bi bi-upload"></i> Import Data</button>
-      <button class="settings-link" id="saveDataBtn" type="button"><i class="bi bi-download"></i> Export Data</button>
-    </div>
-    <button class="settings-link" id="homeSettingsBtn" type="button"><i class="bi bi-house-fill"></i> Home</button>
   </section>
 </div>
 
 <div class="library-layout">
-<aside class="library-sidebar">
-  <nav class="sidebar-nav" aria-label="Main navigation">
-    <a class="sidebar-link active" id="gamesTab" href="/unb/games.html" aria-label="Games" title="Games"><i class="bi bi-controller"></i><span>Games</span></a>
-    <a class="sidebar-link" id="appsTab" href="/unb/apps.html" aria-label="Apps" title="Apps"><i class="bi bi-grid-1x2-fill"></i><span>Apps</span></a>
-    <button class="sidebar-link" id="settingsBtn" type="button" aria-label="Settings" title="Settings"><i class="bi bi-gear-fill"></i><span>Settings</span></button>
-  </nav>
-</aside>
 <main class="content">
   <section class="hero">
     <div>
@@ -87,6 +102,10 @@
         <option value="All">All Categories</option>
       </select>
     </label>
+    <label class="catalog-search dock-search">
+      <i class="bi bi-search" aria-hidden="true"></i>
+      <input id="catalogSearch" type="search" placeholder="Search through games..." autocomplete="off" aria-label="Search games">
+    </label>
   </section>
 
   <div class="catalog-heading"><h2 id="catalogHeading">All Games</h2><span id="resultLabel">Browse the full library</span></div>
@@ -99,12 +118,6 @@
 </main>
 </div>
 
-<div id="gameModal" class="game-modal" hidden role="dialog" aria-modal="true" aria-label="Game player">
-  <div class="game-modal-window">
-    <div class="game-modal-bar"><strong id="gameModalTitle">Playing game</strong><div class="game-modal-actions"><button id="gameRefresh" type="button" aria-label="Refresh game"><i class="bi bi-arrow-clockwise"></i><span>Refresh</span></button><button id="gameFullscreen" type="button" aria-label="Fullscreen"><i class="bi bi-fullscreen"></i><span>Fullscreen</span></button><button id="gameClose" type="button" aria-label="Close game"><i class="bi bi-x-lg"></i><span>Close</span></button></div></div>
-    <iframe id="gameModalFrame" title="Game" frameborder="0" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write; accelerometer; gyroscope; web-share" allowfullscreen referrerpolicy="no-referrer"></iframe>
-  </div>
-</div>
 <script>
   const PAGE = 'games';
   const state = { games: [], apps: [] };
@@ -117,7 +130,8 @@
   const pageTitle = document.getElementById('pageTitle');
   const pageSubtitle = document.getElementById('pageSubtitle');
   const eyebrow = document.getElementById('eyebrow');
-  const proxySelect = document.getElementById('proxySelect');
+  const searchEngineSelect = document.getElementById('searchEngineSelect');
+  const catalogSettingsBtn = document.getElementById('catalogSettingsBtn');
   document.getElementById('refreshLibrary').addEventListener('click', () => location.reload());
 
   function escapeHTML(value = '') {
@@ -148,8 +162,7 @@
       const name = escapeHTML(item.name || 'Untitled');
       const image = escapeHTML(item.image || item.thumbnail || '');
       const useProxy = item.proxy === true || item.proxy === 'true' || item.proxy === undefined;
-      const categories = (item.categories || []).map(escapeHTML).join(' • ') || 'Game';
-      return `<article class="game-card" data-url="${url}" data-name="${name}" data-proxy="${String(useProxy)}" tabindex="0" role="button"><div class="card-image"><img src="${image}" alt="${name}" loading="lazy" onerror="this.onerror=null;this.src='https://www.google.com/s2/favicons?sz=128&domain=${encodeURIComponent(new URL(item.url || 'https://example.com', location.href).hostname)}'"></div><div class="card-body"><h2>${name}</h2><p>${categories}</p></div></article>`;
+      return `<article class="game-card" data-url="${url}" data-name="${name}" data-proxy="${String(useProxy)}" aria-label="${name}" tabindex="0" role="button"><div class="card-image"><img src="${image}" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://www.google.com/s2/favicons?sz=128&domain=${encodeURIComponent(new URL(item.url || 'https://example.com', location.href).hostname)}'"></div></article>`;
     }).join('');
 
     resultCount.textContent = filtered.length;
@@ -177,21 +190,14 @@
   } catch (error) {
     console.warn('Could not read the saved proxy setting.', error);
   }
-  proxySelect.value = ['utopia', 'direct'].includes(savedProxy) ? savedProxy : 'utopia';
-  proxySelect.addEventListener('change', () => localStorage.setItem('ug_proxy', proxySelect.value));
+  savedProxy = ['utopia', 'direct'].includes(savedProxy) ? savedProxy : 'utopia';
 
-  const gameModal = document.getElementById('gameModal');
-  const gameFrame = document.getElementById('gameModalFrame');
   function openItem(card) {
-    const useProxy = card.dataset.proxy !== 'false';
+    const useProxy = savedProxy !== 'direct' && card.dataset.proxy !== 'false';
     const source = useProxy ? 'url' : 'file';
     const title = card.dataset.name || 'Game';
     const query = `type=game&${source}=${encodeURIComponent(card.dataset.url || '')}&proxy=${useProxy}&title=${encodeURIComponent(title)}`;
-    document.getElementById('gameModalTitle').textContent = title;
-    gameFrame.src = `/unb/player-file.html?${query}`;
-    gameModal.hidden = false;
-    document.body.classList.add('game-modal-open');
-    document.getElementById('gameClose').focus();
+    openPlayerTab(`/unb/player-file.html?${query}`, title);
   }
   function openPlayerTab(playerUrl, title) {
     const playerTab = window.open('about:blank', '_blank');
@@ -237,22 +243,6 @@
     playerFrame.src = playerUrl;
     playerDocument.body.replaceChildren(bar, playerFrame);
   }
-  function closeGameModal() {
-    gameModal.hidden = true;
-    gameFrame.onload = null;
-    gameFrame.src = 'about:blank';
-    document.body.classList.remove('game-modal-open');
-  }
-  document.getElementById('gameClose').addEventListener('click', closeGameModal);
-  document.getElementById('gameRefresh').addEventListener('click', () => {
-    if (gameFrame.src && gameFrame.src !== 'about:blank') gameFrame.src = gameFrame.src;
-  });
-  document.getElementById('gameFullscreen').addEventListener('click', () => {
-    if (gameFrame.requestFullscreen) gameFrame.requestFullscreen().catch(() => {});
-  });
-  document.addEventListener('keydown', event => { if (event.key === 'Escape' && !gameModal.hidden) closeGameModal(); });
-  gameModal.addEventListener('click', event => { if (event.target === gameModal) closeGameModal(); });
-
   categorySelect.addEventListener('change', render);
   catalogSearch.addEventListener('input', render);
   grid.addEventListener('click', event => {
@@ -267,6 +257,34 @@
       openItem(card);
     }
   });
+
+  const settingsPopover = document.getElementById('settingsPopover');
+  const settingsClose = document.getElementById('settingsClose');
+  const dockSettingsBtn = document.getElementById('dockSettingsBtn');
+  const settingsBtn = document.getElementById('settingsBtn');
+  if (location.hash === '#settings') settingsPopover.hidden = false;
+  function setCustomBackground(data) {
+    if (data) {
+      document.documentElement.style.setProperty('--custom-bg-image', `url("${data}")`);
+      document.body.classList.add('has-custom-background');
+    } else {
+      document.documentElement.style.removeProperty('--custom-bg-image');
+      document.body.classList.remove('has-custom-background');
+    }
+  }
+  try {
+    const savedBackground = localStorage.getItem('ug_custom_background');
+    if (savedBackground) setCustomBackground(savedBackground);
+    if (searchEngineSelect) searchEngineSelect.value = localStorage.getItem('ug_search_engine') || 'google';
+  } catch (_) {}
+  function toggleSettings(event) { if (event) event.stopPropagation(); settingsPopover.hidden = !settingsPopover.hidden; }
+  if (dockSettingsBtn) dockSettingsBtn.addEventListener('click', toggleSettings);
+  if (catalogSettingsBtn) catalogSettingsBtn.addEventListener('click', toggleSettings);
+  if (settingsBtn) settingsBtn.addEventListener('click', toggleSettings);
+  if (settingsClose) settingsClose.addEventListener('click', () => settingsPopover.hidden = true);
+  settingsPopover.addEventListener('click', event => { if (event.target === settingsPopover) settingsPopover.hidden = true; });
+  document.addEventListener('click', event => { if (!settingsPopover.hidden && !settingsPopover.contains(event.target) && !(settingsBtn && settingsBtn.contains(event.target)) && !(dockSettingsBtn && dockSettingsBtn.contains(event.target)) && !(catalogSettingsBtn && catalogSettingsBtn.contains(event.target))) settingsPopover.hidden = true; });
+  if (searchEngineSelect) searchEngineSelect.addEventListener('change', () => { try { localStorage.setItem('ug_search_engine', searchEngineSelect.value); } catch (error) { console.warn('Could not save the selected search engine.', error); } });
 
   fetch(PAGE === 'apps' ? './apps.json' : './miscG.json')
     .then(response => response.ok ? response.json() : Promise.reject(new Error(`Could not load ${PAGE}`)))

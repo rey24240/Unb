@@ -4,29 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Game</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site-theme.css">
 <style>
 *{box-sizing:border-box}
 html,body{width:100%;height:100%;margin:0;background:#000;overflow:hidden}
 #appBrowser{height:92px;background:#202124;color:#e8eaed;font:14px Arial,sans-serif}
 #appBrowser[hidden]{display:none}
-#tabStrip{height:38px;display:flex;align-items:center;gap:8px;padding:5px 10px 0;background:#17181a}
-#appTab{height:32px;max-width:min(340px,70vw);min-width:120px;display:flex;align-items:center;gap:9px;padding:0 10px;background:#292a2d;border-radius:10px 10px 0 0;color:#e8eaed}
-#appTabTitle{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
-#appTabClose,#newTab{width:24px;height:24px;padding:0;border:0;border-radius:50%;background:transparent;color:#bdc1c6;font-size:17px;cursor:pointer}
-#appTabClose:hover,#newTab:hover{background:#3c4043}
+#tabStrip{height:38px;display:flex;align-items:center;gap:8px;padding:5px 10px 0;background:#17181a;overflow:hidden}
+#appTabs{display:flex;align-items:center;gap:6px;min-width:0;flex:1;overflow-x:auto}
+.appTab{height:32px;max-width:min(260px,45vw);min-width:120px;display:flex;align-items:center;gap:9px;padding:0 10px;background:#292a2d;border:0;border-radius:10px 10px 0 0;color:#e8eaed;font:inherit;cursor:pointer}
+.appTab.active{background:#3c4043}
+.appTabTitle{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;text-align:left}
+.appTabClose,#newTab{flex:0 0 24px;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:transparent;color:#bdc1c6;font-size:17px;cursor:pointer}
+.appTabClose:hover,#newTab:hover{background:#3c4043}
 #browserControls{height:54px;display:flex;align-items:center;gap:8px;padding:7px 12px}
 #browserControls button{width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#e8eaed;font-size:19px;cursor:pointer}
 #browserControls button:hover{background:#3c4043}
-#browserControls button:focus-visible,#appTabClose:focus-visible,#newTab:focus-visible{outline:2px solid #8ab4f8;outline-offset:1px}
+#browserControls button:focus-visible,.appTab:focus-visible,.appTabClose:focus-visible,#newTab:focus-visible{outline:2px solid #8ab4f8;outline-offset:1px}
 #addressForm{height:36px;flex:1;display:flex;align-items:center;gap:8px;padding:0 12px;background:#303134;border-radius:20px}
 #addressForm span{color:#9aa0a6}
 #addressBar{width:100%;border:0;outline:0;background:transparent;color:#e8eaed;font:14px Arial,sans-serif}
 #addressForm:focus-within{background:#3c4043}
-#playerFrame{width:100%;height:100%;border:0;display:block}
-body.app-mode #playerFrame{height:calc(100% - 92px)}
+#playerFrame,.appExtraFrame{width:100%;height:100%;border:0;display:block}
+body.app-mode #appBrowser{display:block}
+body.app-mode #playerFrame,body.app-mode .appExtraFrame{position:absolute;top:92px;left:0;width:100%;height:calc(100% - 92px)}
+#playerFrame[hidden],.appExtraFrame[hidden]{display:none}
 #loading{position:fixed;inset:0;z-index:2;display:grid;place-items:center;background:linear-gradient(145deg,#101722,#182437);color:#eef2f8;font:600 16px system-ui,sans-serif;transition:opacity .2s ease}
 #loading.hidden{opacity:0;pointer-events:none}
 #loadingInner{text-align:center}
+#loadingPercent{margin-top:8px;color:#cbd5e1;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
 #loadingNotice{display:none;max-width:320px;margin:14px auto 0;color:#cbd5e1;font-size:13px;font-weight:400;line-height:1.45}
 #loadingNotice.visible{display:block}
 #spinner{width:42px;height:42px;margin:0 auto 14px;border:3px solid #ffffff25;border-top-color:#4ade80;border-radius:50%;animation:spin .8s linear infinite}
@@ -36,8 +43,8 @@ body.app-mode #playerFrame{height:calc(100% - 92px)}
 <body>
 <div id="appBrowser" hidden>
   <div id="tabStrip">
-    <div id="appTab"><span id="appTabTitle">App</span><button id="appTabClose" type="button" aria-label="Close tab">&times;</button></div>
-    <button id="newTab" type="button" aria-label="Open apps in a new tab">+</button>
+	<div id="appTabs" role="tablist" aria-label="App tabs"></div>
+	<button id="newTab" type="button" aria-label="New tab">+</button>
   </div>
   <div id="browserControls">
     <button id="backButton" type="button" aria-label="Back">&#8592;</button>
@@ -51,7 +58,7 @@ body.app-mode #playerFrame{height:calc(100% - 92px)}
     <button id="fullscreenButton" type="button" aria-label="Fullscreen">&#x26F6;</button>
   </div>
 </div>
-<div id="loading" role="status" aria-live="polite"><div id="loadingInner"><div id="spinner"></div><div id="loadingText">Loading game...</div><div id="loadingNotice">This game is taking a while to load. It might be slow or unavailable.</div></div></div>
+<div id="loading" role="status" aria-live="polite"><div id="loadingInner"><div id="spinner"></div><div id="loadingText">Loading game...</div><div id="loadingPercent">0%</div><div id="loadingNotice">This game is taking a while to load. It might be slow or unavailable.</div></div></div>
 <iframe id="playerFrame" src="about:blank" frameborder="0" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write; accelerometer; gyroscope; web-share" allowfullscreen referrerpolicy="no-referrer"></iframe>
 <script>
 const params=new URLSearchParams(location.search);
@@ -65,43 +72,200 @@ document.title=title;
 if(isApp){
 	document.body.classList.add('app-mode');
 	document.getElementById('appBrowser').hidden=false;
-	document.getElementById('appTabTitle').textContent=title;
 	document.getElementById('loadingText').textContent='Loading app...';
 }
-const frame=document.getElementById('playerFrame');
+let frame=document.getElementById('playerFrame');
 const loading=document.getElementById('loading');
 const loadingNotice=document.getElementById('loadingNotice');
+const loadingPercent=document.getElementById('loadingPercent');
 const addressBar=document.getElementById('addressBar');
 let warningTimer;
+let progressTimer;
+let finishTimer;
+let currentProgress=0;
 let navigationHistory=[];
 let navigationIndex=-1;
+let tabs=[];
+let activeTabId=null;
+let nextTabId=1;
+const hookedDocuments=new WeakSet();
+function renderTabs(){
+	const tabList=document.getElementById('appTabs');
+	tabList.replaceChildren();
+	for(const tab of tabs){
+		const button=document.createElement('button');
+		button.type='button';
+		button.className=`appTab${tab.id===activeTabId?' active':''}`;
+		button.setAttribute('role','tab');
+		button.setAttribute('aria-selected',String(tab.id===activeTabId));
+		button.setAttribute('aria-label',tab.title);
+		const titleNode=document.createElement('span');
+		titleNode.className='appTabTitle';
+		titleNode.textContent=tab.title;
+		const closeButton=document.createElement('span');
+		closeButton.className='appTabClose';
+		closeButton.setAttribute('role','button');
+		closeButton.setAttribute('aria-label',`Close ${tab.title}`);
+		closeButton.textContent='×';
+		button.append(titleNode,closeButton);
+		button.addEventListener('click',event=>{
+			if(event.target===closeButton){closeAppTab(tab.id);return;}
+			activateAppTab(tab.id);
+		});
+		tabList.append(button);
+	}
+}
+function tabTitleFor(url,fallback='New tab'){
+	if(url==='about:blank')return fallback;
+	try{return new URL(url,location.href).hostname.replace(/^www\./,'')||fallback;}
+	catch(error){return fallback;}
+}
+function activateAppTab(id){
+	const current=tabs.find(tab=>tab.id===activeTabId);
+	if(current){current.history=navigationHistory;current.historyIndex=navigationIndex;}
+	const tab=tabs.find(item=>item.id===id);
+	if(!tab)return;
+	activeTabId=id;
+	frame=tab.frame;
+	target=tab.url;
+	navigationHistory=tab.history||[];
+	navigationIndex=Number.isInteger(tab.historyIndex)?tab.historyIndex:-1;
+	for(const item of tabs)item.frame.hidden=item.id!==id;
+	addressBar.value=tab.url;
+	renderTabs();
+}
+function closeAppTab(id){
+	if(tabs.length===1){
+		parent.postMessage({type:'close-app-player'},location.origin);
+		return;
+	}
+	const index=tabs.findIndex(tab=>tab.id===id);
+	if(index<0)return;
+	const [closed]=tabs.splice(index,1);
+	closed.frame.remove();
+	if(id===activeTabId)activateAppTab(tabs[Math.max(0,index-1)].id);
+	else renderTabs();
+}
+function addAppTab(url,title='New tab'){
+	const tabFrame=document.createElement('iframe');
+	tabFrame.className='appExtraFrame';
+	tabFrame.title=title;
+	tabFrame.setAttribute('allow','fullscreen; autoplay; gamepad; clipboard-read; clipboard-write; accelerometer; gyroscope; web-share');
+	tabFrame.setAttribute('allowfullscreen','');
+	tabFrame.setAttribute('referrerpolicy','no-referrer');
+	document.body.append(tabFrame);
+	const tab={id:nextTabId++,title:tabTitleFor(url,title),url,frame:tabFrame,history:[],historyIndex:-1};
+	tabs.push(tab);
+	activateAppTab(tab.id);
+	loadTarget(url);
+	return tab;
+}
+function targetFromAppFrame(value,sourceFrame){
+	try{
+		const pageUrl=sourceFrame.contentWindow.location.href;
+		const parsed=new URL(value,pageUrl);
+		const prefix=window.__uv$config?.prefix;
+		if(useProxy&&prefix&&parsed.origin===location.origin&&parsed.pathname.startsWith(prefix)){
+			return window.__uv$config.decodeUrl(parsed.pathname.slice(prefix.length));
+		}
+		return parsed.href;
+	}catch(error){return value;}
+}
+function captureAppPopups(sourceFrame){
+	if(!isApp)return;
+	try{
+		const childWindow=sourceFrame.contentWindow;
+		const childDocument=sourceFrame.contentDocument;
+		if(hookedDocuments.has(childDocument))return;
+		hookedDocuments.add(childDocument);
+		childWindow.open=(url='about:blank')=>{
+			const destination=targetFromAppFrame(url,sourceFrame);
+			const tabTitle=destination==='about:blank'?'New tab':new URL(destination,location.href).hostname;
+			return addAppTab(destination,tabTitle).frame.contentWindow;
+		};
+		childDocument.addEventListener('click',event=>{
+			const link=event.target.closest('a[target="_blank"],a[target="_new"]');
+			if(!link)return;
+			event.preventDefault();
+			addAppTab(targetFromAppFrame(link.href,sourceFrame),link.textContent.trim()||'New tab');
+		},true);
+		childDocument.addEventListener('submit',event=>{
+			const form=event.target;
+			if(!form.matches('form[target="_blank"],form[target="_new"]'))return;
+			if(form.method.toLowerCase()!=='get')return;
+			event.preventDefault();
+			const action=new URL(form.action,sourceFrame.contentWindow.location.href);
+			for(const [key,value] of new FormData(form))action.searchParams.append(key,value);
+			addAppTab(targetFromAppFrame(action.href,sourceFrame),'New tab');
+		},true);
+	}catch(error){console.debug('App popup capture is unavailable for this frame:',error);}
+}
 function normalizeAddress(value){
 	value=value.trim();
 	if(!value)return '';
 	if(/^(https?:\/\/|\/|\.\/|\.\.\/)/i.test(value))return value;
 	if(/^[^\s]+\.[^\s]+/.test(value))return `https://${value}`;
-	return `https://www.google.com/search?q=${encodeURIComponent(value)}`;
+	const engines={
+		google:'https://www.google.com/search?q=',
+		bing:'https://www.bing.com/search?q=',
+		duckduckgo:'https://duckduckgo.com/?q=',
+		brave:'https://search.brave.com/search?q='
+	};
+	const selected=localStorage.getItem('ug_search_engine')||'google';
+	return `${engines[selected]||engines.google}${encodeURIComponent(value)}`;
+}
+function startLoadingProgress(){
+	clearInterval(progressTimer);
+	clearTimeout(finishTimer);
+	currentProgress=0;
+	loading.classList.remove('hidden');
+	loadingNotice.classList.remove('visible');
+	loadingPercent.textContent='0%';
+	progressTimer=setInterval(()=>{
+		if(currentProgress>=90)return;
+		currentProgress+=currentProgress<40?5:currentProgress<70?2:1;
+		loadingPercent.textContent=`${currentProgress}%`;
+	},350);
 }
 async function loadTarget(nextTarget=target,push=true){
 	if(!nextTarget)return;
+	startLoadingProgress();
 	target=nextTarget;
-	if(isApp)addressBar.value=target;
+	if(isApp){
+		addressBar.value=target;
+		const activeTab=tabs.find(tab=>tab.id===activeTabId);
+		if(activeTab){
+			const wasBlank=activeTab.url==='about:blank'||activeTab.title==='New tab';
+			activeTab.url=target;
+			if(wasBlank)activeTab.title=tabTitleFor(target,activeTab.title);
+		}
+	}
 	if(push){
 		navigationHistory=navigationHistory.slice(0,navigationIndex+1);
 		navigationHistory.push(target);
 		navigationIndex++;
 	}
+	const activeTab=tabs.find(tab=>tab.id===activeTabId);
+	if(activeTab){activeTab.history=navigationHistory;activeTab.historyIndex=navigationIndex;}
+	renderTabsIfApp();
 	clearTimeout(warningTimer);
 	warningTimer=setTimeout(()=>{
 		loadingNotice.textContent=useProxy?'The proxy could not load this site. It may block embedding or the proxy server may be unavailable.':'This game is taking a while to load. It might be slow or unavailable.';
 		loadingNotice.classList.add('visible');
 	},8000);
-	frame.addEventListener('load',()=>{
+	const loadingFrame=frame;
+	loadingFrame.addEventListener('load',()=>{
 		clearTimeout(warningTimer);
-		loading.classList.add('hidden');
-		loadingNotice.classList.remove('visible');
+		clearInterval(progressTimer);
+		currentProgress=100;
+		loadingPercent.textContent='100%';
+		finishTimer=setTimeout(()=>{
+			loading.classList.add('hidden');
+			loadingNotice.classList.remove('visible');
+			captureAppPopups(loadingFrame);
+		},180);
 	},{once:true});
-	if(!useProxy){frame.src=target;return}
+	if(!useProxy||target==='about:blank'){frame.src=target;return}
 	try{
 		if(!window.isSecureContext||!('serviceWorker' in navigator))throw new Error('The proxy requires a secure HTTPS connection (or localhost) with service worker support.');
 		await navigator.serviceWorker.register('/sw.js',{scope:'/'});
@@ -126,12 +290,14 @@ async function loadTarget(nextTarget=target,push=true){
 		frame.src=window.__uv$config.prefix+window.__uv$config.encodeUrl(target);
 	}catch(error){
 		clearTimeout(warningTimer);
+		clearInterval(progressTimer);
 		console.error('Could not initialize the Ultraviolet proxy:',error);
 		document.getElementById('loadingText').textContent='Proxy setup failed';
 		loadingNotice.textContent=error.message||'The Ultraviolet proxy could not be initialized.';
 		loadingNotice.classList.add('visible');
 	}
 }
+function renderTabsIfApp(){if(isApp)renderTabs();}
 function navigateBack(){
 	try{frame.contentWindow.history.back();}catch(error){
 		if(navigationIndex>0){
@@ -153,29 +319,34 @@ function navigateForward(){
 	}
 }
 if(isApp){
+	const initialTab={id:nextTabId++,title,url:target,frame,history:navigationHistory,historyIndex:navigationIndex};
+	tabs.push(initialTab);
+	activeTabId=initialTab.id;
+	renderTabs();
+	addressBar.value=target;
 	document.getElementById('backButton').addEventListener('click',navigateBack);
 	document.getElementById('forwardButton').addEventListener('click',navigateForward);
 	document.getElementById('reloadButton').addEventListener('click',()=>loadTarget(target,false));
-	document.getElementById('homeButton').addEventListener('click',()=>{location.href='/unb/apps.html';});
+	document.getElementById('homeButton').addEventListener('click',()=>{
+		if(window.parent!==window)parent.postMessage({type:'close-app-player'},location.origin);
+		else location.href='/unb/apps.html';
+	});
 	document.getElementById('fullscreenButton').addEventListener('click',()=>{
-		if(frame.requestFullscreen)frame.requestFullscreen().catch(error=>console.error('Could not enter fullscreen:',error));
+		if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(error=>console.error('Could not enter fullscreen:',error));
 	});
 	document.getElementById('addressForm').addEventListener('submit',event=>{
 		event.preventDefault();
 		const nextTarget=normalizeAddress(addressBar.value);
 		if(nextTarget)loadTarget(nextTarget);
 	});
-	document.getElementById('appTabClose').addEventListener('click',()=>{
-		window.close();
-		if(!window.closed)location.href='/unb/apps.html';
-	});
-	document.getElementById('newTab').addEventListener('click',()=>window.open('/unb/apps.html','_blank'));
+	document.getElementById('newTab').addEventListener('click',()=>addAppTab('about:blank','New tab'));
 }
 if(target){
 	loadTarget();
 }else{
 	document.getElementById('loadingText').textContent=isApp?'No app selected':'No game selected';
 	document.getElementById('spinner').style.display='none';
+	loadingPercent.hidden=true;
 }
 </script>
 </body>

@@ -39166,7 +39166,7 @@
     
     class Ultraviolet {
         constructor(options = {}) {
-            this.prefix = options.prefix || '/service/';
+            this.prefix = options.prefix || '/frog/ixl/';
             this.urlRegex = /^(#|about:|data:|mailto:)/
             this.rewriteUrl = options.rewriteUrl || this.rewriteUrl;
             this.sourceUrl = options.sourceUrl || this.sourceUrl;

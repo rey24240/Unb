@@ -1,0 +1,20 @@
+body,
+body :is(*, #site-theme-text) {
+  color: #4da6ff !important;
+}
+
+body,
+body :is(*, #site-theme-font):not(i) {
+  font-family: "Manrope", sans-serif !important;
+}
+
+body input::placeholder,
+body textarea::placeholder {
+  color: #4da6ff !important;
+  opacity: 0.72;
+}
+
+body select option {
+  color: #4da6ff;
+  background: #101a28;
+}

@@ -1119,3 +1119,8 @@ a{color:inherit; text-decoration:none;}
 @media(max-width:600px){.sidebar{width:54px;padding:8px 6px;border-radius:16px}.side-item{height:42px;min-height:42px}.avatar-item{height:48px;min-height:48px}.side-icon{font-size:17px}.games-main{padding-left:70px}}
 /* Favorite button used by legacy Games/Apps grids */
 .card-meta{display:flex;justify-content:flex-end;align-items:center}.card-meta .favorite-btn{position:static;width:34px;height:34px}.card-meta .favorite-btn.saved{color:var(--green);border-color:var(--green)}
+
+/* Minecraft grass + stone palette; every selectable theme keeps the Minecraft colors */
+:root,[data-theme],[data-theme="green"],[data-theme="purple"],[data-theme="blue"],[data-theme="red"],[data-theme="amber"]{--bg:#171a17;--panel:#252925;--panel-2:#303630;--panel2:#303630;--edge:#596158;--green:#55c94b;--green-2:#369b35;--green2:#369b35;--text:#f2f5f0;--dim:#b4bdb2;--shadow:rgba(0,0,0,.45)}
+html,body{background-color:var(--bg);color:var(--text)}
+button,input,select,textarea{accent-color:var(--green)}

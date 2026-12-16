@@ -1,16 +1,16 @@
-# unb — Utopia browsing/search integration
+# unb — Frogie's Arcade v3 browsing/search integration
 
 This build adds a Utopia-style browser page with an iframe and browser toolbar, plus persistent proxy/search-engine settings.
 
 ## Features
 - Games and Apps search bars: press Enter or the globe button to open `browser.html`.
 - Browser toolbar: back, reload, forward, address/search, open in new tab, fullscreen, and menu.
-- Proxy setting: **Rey 8-bitGames • Ultraviolet** or **Direct / No proxy**.
+- Proxy setting: **Frogie's Arcade v3 • Ultraviolet** or **Direct / No proxy**.
 - Search engine setting: Google, Bing, DuckDuckGo, or Brave Search.
 - Settings are stored in `localStorage` and apply across the site.
 
 ## Important deployment note
-Ultraviolet's browser-side service worker is included, but Utopia's proxy requires a Bare server. GitHub Pages alone cannot provide `/t/` routing. Deploy this folder with the included Node server on a Node-capable host.
+The proxy uses the legacy Ultraviolet route under `/service/` and a same-origin Bare server at `/bare/`. Direct `/service/` links install the service worker before retrying the proxied URL. Keeping Bare local avoids the additional latency and cold starts of the former remote host. GitHub Pages alone cannot provide the required Bare routing; deploy this project with the included Node server on a Node-capable host.
 
 Run:
 
@@ -37,4 +37,4 @@ The Settings panel includes a **Save Data** button. When logged in, it explicitl
 
 ## Proxy setup
 
-Ultraviolet uses the Bare proxy hosted by [rey24240/8-bitGames](https://github.com/rey24240/8-bitGames) at `https://hello090922.onrender.com/t/`. This requires that hosted service to remain available. The local Node server is still required for this site's backend and static files; run `npm install` and `npm start` on a Node-capable host.
+Ultraviolet serves proxied pages under `/service/`, using the included same-origin Bare server at `/bare/`. No external Bare host is required. Run `npm install` and `npm start` on a Node-capable host; the server listens on `PORT` when supplied, otherwise `8080`.

@@ -178,5 +178,27 @@
     "categories": ["Driving"],
     "image": "/unb/misc/images/awesometank 2.jpeg",
     "proxy": false
+  },
+  {
+    "name": "Black ops 1: Zombies",
+    "url": "https://vel.gg/bsz/moon?mode=single&guns=classic",
+    "categories": ["Zhooting, Zombies"],
+    "image": "/unb/misc/images/bo1zombies.jpeg",
+    "proxy": true 
+  },
+  { 
+    "name": "Smash Karts",
+    "url": "http://smashkarts.io/",
+    "categories": ["Driving"],
+    "image": "/unb/misc/images/smashkarts.jpeg",
+    "proxy": true
+  },
+  { 
+    "name": "Chess",
+    "url": "https://lichess.org/",
+    "categories": ["Thinking"],
+    "image": "/unb/misc/images/chess.png",
+    "proxy": true
   }
+
 ]
